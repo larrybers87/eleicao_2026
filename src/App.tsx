@@ -1,0 +1,155 @@
+import { useEffect, useState } from 'react'
+import data from './data/teses.json'
+import type { Answer, Candidate, Question } from './types'
+import { computeResults, runSanityCheck } from './scoring'
+import WelcomeScreen from './components/WelcomeScreen'
+import QuizScreen from './components/QuizScreen'
+import ResultsScreen from './components/ResultsScreen'
+import PerfisScreen from './components/PerfisScreen'
+import WaveDivider from './components/WaveDivider'
+
+const questions = data.perguntas as Question[]
+const candidates = data.candidatos as Candidate[]
+
+// Run sanity check once in dev mode
+if (import.meta.env.DEV) {
+  runSanityCheck(questions, candidates)
+}
+
+type Phase = 'welcome' | 'quiz' | 'results'
+
+// A aba "Perfil dos Candidatos" é uma tela de consulta separada do fluxo do
+// questionário (welcome/quiz/results acima) — troca de `view` não mexe em
+// `phase`/`answers`, então voltar para o questionário retoma de onde parou.
+type View = 'questionario' | 'perfis'
+
+function viewFromHash(): View {
+  return window.location.hash === '#perfis' ? 'perfis' : 'questionario'
+}
+
+export default function App() {
+  const [view, setView] = useState<View>(viewFromHash)
+  const [phase, setPhase] = useState<Phase>('welcome')
+  const [answers, setAnswers] = useState<Record<string, Answer>>({})
+
+  // Sincroniza com o hash da URL (permite compartilhar link direto pra
+  // #perfis e usar o botão voltar/avançar do navegador entre as duas telas).
+  useEffect(() => {
+    function onHashChange() {
+      setView(viewFromHash())
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  function goToView(next: View) {
+    window.location.hash = next === 'perfis' ? '#perfis' : '#questionario'
+    setView(next)
+  }
+
+  function handleStart() {
+    setAnswers({})
+    setPhase('quiz')
+  }
+
+  function handleAnswer(questionId: string, answer: Answer | null) {
+    setAnswers((prev) => {
+      if (answer === null) {
+        const next = { ...prev }
+        delete next[questionId]
+        return next
+      }
+      return { ...prev, [questionId]: answer }
+    })
+  }
+
+  function handleFinish() {
+    setPhase('results')
+  }
+
+  function handleRestart() {
+    setAnswers({})
+    setPhase('welcome')
+  }
+
+  const results =
+    phase === 'results'
+      ? computeResults(questions, answers, candidates)
+      : []
+
+  const resultsSemImportancia =
+    phase === 'results'
+      ? computeResults(questions, answers, candidates, { ignorarImportancia: true })
+      : []
+
+  const importantCount = Object.values(answers).filter(
+    (a) => a.tipo === 'tese' && a.importante,
+  ).length
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <header className="bg-primary-700 text-white py-3 px-4 shadow-md">
+        <div className="max-w-3xl mx-auto flex items-center gap-3 flex-wrap">
+          <span className="text-2xl">🧭</span>
+          <div className="mr-auto">
+            <h1 className="font-extrabold text-lg leading-tight tracking-tight">Bússola Eleitoral 2026</h1>
+            <p className="text-primary-200 text-xs">Presidencial brasileira</p>
+          </div>
+          <nav className="flex gap-1 bg-primary-800/60 p-1 rounded-lg text-sm" aria-label="Navegação principal">
+            <button
+              type="button"
+              onClick={() => goToView('questionario')}
+              aria-current={view === 'questionario' ? 'page' : undefined}
+              className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+                view === 'questionario' ? 'bg-white text-primary-800' : 'text-primary-100 hover:bg-primary-700'
+              }`}
+            >
+              Questionário
+            </button>
+            <button
+              type="button"
+              onClick={() => goToView('perfis')}
+              aria-current={view === 'perfis' ? 'page' : undefined}
+              className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+                view === 'perfis' ? 'bg-white text-primary-800' : 'text-primary-100 hover:bg-primary-700'
+              }`}
+            >
+              Perfil dos Candidatos
+            </button>
+          </nav>
+        </div>
+      </header>
+      <WaveDivider />
+
+      <main className="flex-1 max-w-3xl mx-auto w-full px-4 py-6">
+        {view === 'perfis' && <PerfisScreen candidates={candidates} />}
+        {view === 'questionario' && phase === 'welcome' && (
+          <WelcomeScreen onStart={handleStart} totalQuestions={questions.length} candidates={candidates} />
+        )}
+        {view === 'questionario' && phase === 'quiz' && (
+          <QuizScreen
+            questions={questions}
+            answers={answers}
+            onAnswer={handleAnswer}
+            onFinish={handleFinish}
+          />
+        )}
+        {view === 'questionario' && phase === 'results' && (
+          <ResultsScreen
+            results={results}
+            resultsSemImportancia={resultsSemImportancia}
+            importantCount={importantCount}
+            onRestart={handleRestart}
+          />
+        )}
+      </main>
+
+      <footer className="bg-background-card border-t border-primary-100 py-4 px-4 text-center">
+        <p className="text-xs text-slate-500 max-w-2xl mx-auto">
+          Ferramenta de caráter informativo e não-partidário, baseada em análise independente de planos
+          de governo públicos. Não substitui a leitura dos documentos originais.
+        </p>
+      </footer>
+    </div>
+  )
+}

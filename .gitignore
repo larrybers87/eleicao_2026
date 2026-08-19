@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+__pycache__/
+*.pyc
+
+# Manual de marca (86MB) — referência externa só pra extrair cores/fonte
+# (já documentadas em tailwind.config.js). Não é consumido pelo app; mantido
+# localmente, não versionado, pra não pesar o repositório/clone.
+identidade-visual/*.pdf

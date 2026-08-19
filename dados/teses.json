@@ -1,0 +1,2259 @@
+{
+  "metodologia_pesos": {
+    "tese": {
+      "escala_usuario": [
+        "concorda",
+        "neutro",
+        "discorda"
+      ],
+      "escala_candidato": [
+        "concorda",
+        "neutro",
+        "discorda",
+        "sem_posicao"
+      ],
+      "peso_tese": "1 a 3 (o quanto essa tese é central/definidora para diferenciar os candidatos)",
+      "importante_para_mim": "se o usuário marcar, multiplica o peso da tese por 2 no cálculo",
+      "formula_similaridade": "sim = 2 - abs(valor_usuario - valor_candidato); valor: concorda=1, neutro=0, discorda=-1. sim vai de 0 (opostos) a 2 (iguais).",
+      "contribuicao": "sim * peso_tese * (2 se marcada importante, senão 1)",
+      "tratamento_sem_posicao": "quando posicoes[candidato].stance == 'sem_posicao', essa pergunta NAO conta para esse candidato: nao soma nada ao numerador nem ao denominador do calculo dele (diferente de 'neutro', que participa normalmente com valor 0). Isso evita favorecer artificialmente candidatos sem proposta no tema quando o usuario tambem responde neutro."
+    },
+    "multipla_escolha": {
+      "formato": "usuário escolhe 1 opção entre 3-5",
+      "contribuicao": "cada opção tem candidatos_alinhados com peso 1-3; ao escolher a opção, cada candidato ali listado recebe esse peso como pontos"
+    },
+    "normalizacao": "some a pontuação de cada candidato em todas as perguntas respondidas, divida pelo máximo teórico possível (soma dos pesos máximos), gerando um % de compatibilidade 0-100 por candidato.",
+    "radar_por_eixo": "repita o mesmo cálculo de % filtrando apenas as perguntas de cada eixo, para montar o gráfico radar comparando candidatos por tema.",
+    "propostas_influentes": "para o detalhamento do resultado, ordene as perguntas respondidas por |contribuição| para o candidato no topo do ranking e liste as 3-5 de maior peso, mostrando o texto da tese/opção e a proposta original (campo 'proposta_ref') que a originou.",
+    "nota_metodologica": "‘neutro’ e reservado para quando o candidato expressa explicitamente uma posicao intermediaria/moderada no documento. ‘sem_posicao’ e usado quando o documento simplesmente nao aborda o tema — os dois NAO devem ser tratados da mesma forma no calculo (ver tratamento_sem_posicao)."
+  },
+  "candidatos": [
+    {
+      "id": "up",
+      "nome": "Samara Martins",
+      "partido": "UP",
+      "espectro": "extrema-esquerda",
+      "vice": "Raquel Brício",
+      "foto": "fotos/samara_80.jpg",
+      "fotoVice": "fotos/raquel_bricio_80.jpg"
+    },
+    {
+      "id": "pstu",
+      "nome": "Hertz Dias",
+      "partido": "PSTU",
+      "espectro": "extrema-esquerda",
+      "vice": "Vanessa Portugal",
+      "foto": "fotos/hertz_dias_16.jpg",
+      "fotoVice": "fotos/vanessa_portugal_16.jpg"
+    },
+    {
+      "id": "lula",
+      "nome": "Lula",
+      "partido": "PT e coligação",
+      "espectro": "centro-esquerda institucional",
+      "vice": "Geraldo Alckmin",
+      "foto": "fotos/lula_13.jpg",
+      "fotoVice": "fotos/geraldo_alckmin_13.jpg"
+    },
+    {
+      "id": "grassi",
+      "nome": "Wilson Grassi",
+      "partido": "Democrata",
+      "espectro": "centro-direita técnica",
+      "vice": "Suêd Haidar",
+      "foto": "fotos/wilson_grassi_35.jpg",
+      "fotoVice": "fotos/sued_haidar_35.jpg"
+    },
+    {
+      "id": "zema",
+      "nome": "Romeu Zema",
+      "partido": "NOVO",
+      "espectro": "direita liberal-conservadora",
+      "vice": "Eduardo Girão",
+      "foto": "fotos/zema_30.jpg",
+      "fotoVice": "fotos/eduardo_girao_30.jpg"
+    },
+    {
+      "id": "missao",
+      "nome": "Renan Santos",
+      "partido": "Partido Missão",
+      "espectro": "direita (ordem e segurança radical)",
+      "vice": "Coronel Medina",
+      "foto": "fotos/renan_santos_14.jpg",
+      "fotoVice": "fotos/coronel_medina_14.jpg"
+    },
+    {
+      "id": "caiado",
+      "nome": "Ronaldo Caiado",
+      "partido": "PSD",
+      "espectro": "centro-direita institucional",
+      "vice": "Gilberto Kassab",
+      "foto": "fotos/ronaldo_caiado_55.jpg",
+      "fotoVice": "fotos/gilberto_kassab_55.jpg"
+    },
+    {
+      "id": "bolsonaro",
+      "nome": "Flávio Bolsonaro",
+      "partido": "PL",
+      "espectro": "direita conservadora-populista",
+      "vice": "Alfredo Gaspar",
+      "foto": "fotos/flavio_bolsonaro_22.jpg",
+      "fotoVice": "fotos/alfredo_gaspar_22.jpg"
+    },
+    {
+      "id": "cury",
+      "nome": "Augusto Cury",
+      "partido": "AVANTE",
+      "espectro": "centro (tecnocrático-outsider)",
+      "vice": "Júlio Delgado",
+      "foto": "fotos/augusto_cury_70.jpg",
+      "fotoVice": "fotos/julio_delgado_70.jpg"
+    },
+    {
+      "id": "pcb",
+      "nome": "Edmilson Costa",
+      "partido": "PCB",
+      "espectro": "extrema-esquerda",
+      "vice": "Cleusa Santos",
+      "foto": "fotos/edmilson_costa_21.jpg",
+      "fotoVice": "fotos/cleusa_santos_21.jpg"
+    },
+    {
+      "id": "pco",
+      "nome": "Rui Costa Pimenta",
+      "partido": "PCO",
+      "espectro": "extrema-esquerda (trotskista)",
+      "vice": "Antônio Carlos",
+      "foto": "fotos/rui_costa_pimenta_29.jpg",
+      "fotoVice": "fotos/antonio_carlos_29.jpg"
+    },
+    {
+      "id": "dc",
+      "nome": "Clariana Barão",
+      "partido": "DC",
+      "espectro": "direita cristã-conservadora",
+      "vice": "Fabiana Torquato",
+      "foto": "fotos/clariana_barao_27.jpg",
+      "fotoVice": "fotos/fabiana_torquato_27.jpg"
+    }
+  ],
+  "eixos": [
+    "Finanças Públicas e Tributação",
+    "Trabalho e Emprego",
+    "Desenvolvimento Social e Habitação",
+    "Reforma Institucional",
+    "Desenvolvimento Econômico",
+    "Educação",
+    "Política Externa",
+    "Agropecuária e Terras Indígenas",
+    "Infraestrutura",
+    "Segurança Pública",
+    "Saúde",
+    "Direitos e Costumes",
+    "Meio Ambiente",
+    "Cultura",
+    "Combate à Corrupção",
+    "Gestão Pública",
+    "Defesa Nacional"
+  ],
+  "perguntas": [
+    {
+      "id": "q1",
+      "eixo": "Finanças Públicas e Tributação",
+      "tipo": "multipla_escolha",
+      "texto": "Qual caminho o país deveria seguir com a dívida e as contas públicas?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "Manter o Arcabouço Fiscal como âncora e aprofundar tributação sobre super-ricos e offshores.",
+          "proposta_ref": "Lula: manter Novo Arcabouço Fiscal e tributar super-ricos, offshores e fundos exclusivos.",
+          "candidatos_alinhados": {
+            "lula": 3
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Suspender/renegociar unilateralmente o pagamento da dívida pública, com auditoria.",
+          "proposta_ref": "UP/PSTU: suspender pagamento de juros/amortização da dívida com auditoria pública.",
+          "candidatos_alinhados": {
+            "up": 3,
+            "pstu": 3,
+            "pcb": 2,
+            "pco": 3
+          }
+        },
+        {
+          "id": "c",
+          "texto": "Cortar gastos, privatizar estatais e reduzir carga tributária para reequilibrar as contas.",
+          "proposta_ref": "Zema: privatizar estatais, metas de redução de carga tributária, reforma da previdência.",
+          "candidatos_alinhados": {
+            "zema": 3
+          }
+        },
+        {
+          "id": "d",
+          "texto": "Substituir vários tributos federais por um imposto único de baixa alíquota sobre movimentação bancária.",
+          "proposta_ref": "Grassi: Imposto Único Federal (~2% sobre débito/crédito bancário).",
+          "candidatos_alinhados": {
+            "grassi": 3
+          }
+        },
+        {
+          "id": "e",
+          "texto": "Desvincular benefícios sociais do salário mínimo e desindexar pisos de saúde/educação da receita.",
+          "proposta_ref": "Missão: desindexar previdência/assistência do salário mínimo, desvincular pisos.",
+          "candidatos_alinhados": {
+            "missao": 3
+          }
+        },
+        {
+          "id": "f",
+          "texto": "Diagnosticar passivos e subsídios ocultos e desacelerar o crescimento automático de despesas obrigatórias, sem bandeira ampla de privatização.",
+          "proposta_ref": "Caiado: publicar diagnóstico completo de passivos/subsídios/riscos fiscais e desacelerar despesas obrigatórias.",
+          "candidatos_alinhados": {
+            "caiado": 3,
+            "bolsonaro": 1,
+            "cury": 1,
+            "dc": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "eixo": "Desenvolvimento Social e Habitação",
+      "tipo": "multipla_escolha",
+      "texto": "Qual deveria ser a principal política habitacional do país?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "Expropriar imóveis urbanos ociosos/abandonados para uso habitacional, sem indenização em alguns casos.",
+          "proposta_ref": "PSTU: 'enquanto morar for privilégio, ocupar é direito'; expropriar imóveis ociosos.",
+          "candidatos_alinhados": {
+            "pstu": 3,
+            "up": 2,
+            "pcb": 2,
+            "pco": 3
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Manter e ampliar o Minha Casa Minha Vida para todas as faixas de renda.",
+          "proposta_ref": "Lula: manter e ampliar o MCMV.",
+          "candidatos_alinhados": {
+            "lula": 3,
+            "bolsonaro": 2
+          }
+        },
+        {
+          "id": "c",
+          "texto": "Reduzir zoneamento e priorizar construção em áreas já infraestruturadas.",
+          "proposta_ref": "Zema: remover restrições de zoneamento, priorizar MCMV em áreas com infraestrutura.",
+          "candidatos_alinhados": {
+            "zema": 3
+          }
+        },
+        {
+          "id": "d",
+          "texto": "Usar o histórico de aluguel como comprovação de renda para financiamento, com livre escolha do imóvel pelo beneficiário.",
+          "proposta_ref": "Grassi: portabilidade do histórico de aluguel (modelo rent-to-own) para financiamento habitacional.",
+          "candidatos_alinhados": {
+            "grassi": 3
+          }
+        },
+        {
+          "id": "e",
+          "texto": "Reurbanizar favelas com regularização fundiária e cadastro nacional via georreferenciamento.",
+          "proposta_ref": "Missão: modelo ZEE de reurbanização de favelas e hipoteca subsidiada para regularização fundiária.",
+          "candidatos_alinhados": {
+            "missao": 3
+          }
+        },
+        {
+          "id": "f",
+          "texto": "Adotar estratégia de moradia primeiro (housing first) combinada a tratamento de saúde mental e dependência para pessoas em situação de rua.",
+          "proposta_ref": "Caiado: housing first combinado a saúde mental e tratamento de dependência.",
+          "candidatos_alinhados": {
+            "caiado": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "eixo": "Reforma Institucional",
+      "tipo": "tese",
+      "texto": "As competências e prerrogativas do STF deveriam ser reduzidas por lei ou emenda constitucional.",
+      "posicoes": {
+        "up": {
+          "stance": "neutro",
+          "peso": 1,
+          "proposta": "Foca em eleição popular de juízes/tribunais, não em restringir competência do STF."
+        },
+        "pstu": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Eixo não é central no programa do PSTU."
+        },
+        "lula": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Sem proposta de restrição ao STF; foco em regular redes sociais e emendas parlamentares."
+        },
+        "grassi": {
+          "stance": "neutro",
+          "peso": 1,
+          "proposta": "Compromisso de respeitar decisões judiciais desfavoráveis usando meios processuais, não confronto institucional."
+        },
+        "zema": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Restringir competências do STF à função constitucional, retirando matérias tributárias e criminais (classificado 🔴 por indefinição)."
+        },
+        "missao": {
+          "stance": "neutro",
+          "peso": 1,
+          "proposta": "Eixo institucional foca mais em fusão de municípios e novo marco de imprensa."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Reforma institucional foca em fim de reeleição e transparência partidária, não em competência do STF."
+        },
+        "bolsonaro": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Acabar com foro por prerrogativa de função para parlamentares no STF e limitar decisões monocráticas."
+        },
+        "cury": {
+          "stance": "neutro",
+          "peso": 1,
+          "proposta": "Propõe reduzir mandato vitalício e retirar da Presidência a escolha dos ministros (reforma de composição, não de competência material)."
+        },
+        "pcb": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Mandatos de 10 anos, eletivos e revogáveis pelo \"Poder Popular\", para membros de tribunais superiores."
+        },
+        "pco": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Extinguir o STF e eleger todos os juízes e procuradores por voto popular, com mandatos revogáveis."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre competências do STF no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q5",
+      "eixo": "Desenvolvimento Econômico",
+      "tipo": "multipla_escolha",
+      "texto": "Qual o papel ideal do Estado na economia?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "Estado deve planejar setores estratégicos, reestatizar empresas privatizadas e controlar o Banco Central.",
+          "proposta_ref": "UP: controle estatal/social de monopólios, reestatização, controle do Banco Central.",
+          "candidatos_alinhados": {
+            "up": 3,
+            "pcb": 3
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Estado deve conduzir política industrial direcionada (crédito, compras públicas, conteúdo local) em setores prioritários.",
+          "proposta_ref": "Lula: Nova Indústria Brasil, infraestrutura computacional soberana.",
+          "candidatos_alinhados": {
+            "lula": 3,
+            "caiado": 1,
+            "bolsonaro": 1
+          }
+        },
+        {
+          "id": "c",
+          "texto": "Estado deve reduzir sua presença, cortar subsídios direcionados e deixar o mercado alocar recursos.",
+          "proposta_ref": "Zema: reduzir linhas subsidiadas do BNDES, reduzir IR de empresas, evitar regulação precoce de IA.",
+          "candidatos_alinhados": {
+            "zema": 3,
+            "cury": 1,
+            "dc": 1
+          }
+        },
+        {
+          "id": "d",
+          "texto": "Estado deve substituir programas assistenciais por frentes de trabalho ligadas ao mercado formal.",
+          "proposta_ref": "Missão: substituir Bolsa Família por frentes de trabalho.",
+          "candidatos_alinhados": {
+            "missao": 2
+          }
+        },
+        {
+          "id": "e",
+          "texto": "Estatizar completamente o sistema financeiro e os setores estratégicos (energia, mineração, siderurgia), centralizando o crédito para planejar a economia.",
+          "proposta_ref": "PSTU: expropriar/reverter privatização de mineração, petróleo, energia, siderurgia, celulose e estatizar o sistema financeiro, centralizando o crédito em banco único (classificado 🔴).",
+          "candidatos_alinhados": {
+            "pstu": 3,
+            "pco": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "eixo": "Educação",
+      "tipo": "tese",
+      "texto": "As cotas raciais e sociais no ensino superior e em concursos públicos deveriam ser extintas e substituídas por um sistema de bolsas por mérito acadêmico.",
+      "posicoes": {
+        "up": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Manutenção e ampliação de cotas raciais e sociais no ensino superior e concursos públicos."
+        },
+        "pstu": {
+          "stance": "discorda",
+          "peso": 3,
+          "proposta": "Manter e ampliar cotas para negros e criar cotas trans em universidades e concursos."
+        },
+        "lula": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Manutenção e ampliação de cotas raciais e sociais no ensino superior e concursos públicos."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre cotas raciais/sociais no documento analisado."
+        },
+        "zema": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre cotas raciais/sociais no documento analisado."
+        },
+        "missao": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Extinguir cotas raciais/sociais no ensino superior, substituindo por sistema de bolsas por mérito acadêmico (classificado 🔴)."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre cotas raciais/sociais no documento analisado."
+        },
+        "bolsonaro": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre cotas raciais/sociais no documento analisado."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre cotas raciais/sociais no documento analisado."
+        },
+        "pcb": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre cotas raciais/sociais no documento analisado."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre cotas raciais/sociais no documento analisado."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre cotas raciais/sociais no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q7",
+      "eixo": "Política Externa",
+      "tipo": "tese",
+      "texto": "O Brasil deveria priorizar sua presença no BRICS e no Sul Global em vez de buscar entrada em blocos como a OCDE.",
+      "posicoes": {
+        "up": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Política externa 'contra-hegemônica', aprofundar relações com América Latina, África e Ásia."
+        },
+        "pstu": {
+          "stance": "concorda",
+          "peso": 1,
+          "proposta": "Linha geral anti-imperialista, sem detalhamento equivalente no eixo."
+        },
+        "lula": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Aprofundar Mercosul, aproximar-se do BRICS e do Sul Global."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta detalhada de política externa no documento."
+        },
+        "zema": {
+          "stance": "discorda",
+          "peso": 3,
+          "proposta": "Retirar o Brasil do BRICS e retomar processo de adesão à OCDE."
+        },
+        "missao": {
+          "stance": "neutro",
+          "peso": 2,
+          "proposta": "Permanecer no BRICS extraindo benefícios, mas sem subordinação à China; busca autonomia nuclear."
+        },
+        "caiado": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Retomar, com pragmatismo, o processo de aproximação do Brasil com a OCDE."
+        },
+        "bolsonaro": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Retomar o cronograma de adesão à OCDE."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição detalhada sobre BRICS/OCDE; foco em diplomacia comercial."
+        },
+        "pcb": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Romper com a OTAN, fortalecer blocos como ALBA e UNASUL, linha anti-imperialista explícita."
+        },
+        "pco": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Rejeitar qualquer internacionalização da Amazônia e apoiar lutas anti-imperialistas na Palestina, Bolívia e Venezuela."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta detalhada de política externa no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q8",
+      "eixo": "Agropecuária e Terras Indígenas",
+      "tipo": "tese",
+      "texto": "Deveria ser permitida a exploração de atividades econômicas (mineração, agropecuária) em terras indígenas, mediante regulamentação.",
+      "posicoes": {
+        "up": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Foco em desapropriar latifúndios improdutivos, sem propor abertura de terras indígenas à exploração."
+        },
+        "pstu": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Linha geral de defesa de terras indígenas/tradicionais contra exploração privada."
+        },
+        "lula": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Sem proposta de abertura ampla de terras indígenas à exploração econômica."
+        },
+        "grassi": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Enviar projeto de lei regulamentando a exploração mineral em terras indígenas, condicionado ao consentimento das comunidades — posição mais cautelosa que a de Zema/Missão, que não condicionam a exploração a consentimento prévio."
+        },
+        "zema": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Permitir agricultura, pecuária, extrativismo e turismo em terras indígenas (classificado 🔴 por vaguidão quanto ao art. 231 CF)."
+        },
+        "missao": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Marco de exploração mineral de fertilizantes em terras indígenas (classificado 🔴 por falta de detalhamento do processo de consulta)."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre exploração econômica em terras indígenas."
+        },
+        "bolsonaro": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Conferir autonomia a povos indígenas e quilombolas para decidir sobre atividades produtivas em suas próprias terras."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre terras indígenas no documento analisado."
+        },
+        "pcb": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Linha geral de reforço à fiscalização ambiental e combate ao garimpo ilegal em terras protegidas."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre terras indígenas no documento analisado."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre terras indígenas no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q9",
+      "eixo": "Segurança Pública",
+      "tipo": "multipla_escolha",
+      "texto": "Qual modelo de segurança pública faz mais sentido para o Brasil?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "Desmilitarização da polícia e ênfase em prevenção social do crime.",
+          "proposta_ref": "UP: desmilitarização da polícia.",
+          "candidatos_alinhados": {
+            "up": 3,
+            "pcb": 2
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Desmilitarização somada a mecanismos de autodefesa popular armada em comunidades.",
+          "proposta_ref": "PSTU: desmilitarização e autodefesa popular armada.",
+          "candidatos_alinhados": {
+            "pstu": 3,
+            "pco": 3
+          }
+        },
+        {
+          "id": "c",
+          "texto": "PEC da Segurança Pública com padronização nacional dentro do modelo institucional vigente.",
+          "proposta_ref": "Lula: PEC da Segurança Pública já protocolada.",
+          "candidatos_alinhados": {
+            "lula": 3,
+            "cury": 1,
+            "dc": 1
+          }
+        },
+        {
+          "id": "d",
+          "texto": "Endurecimento penal com superprisões inspiradas no modelo salvadorenho.",
+          "proposta_ref": "Zema: superprisões no molde de El Salvador, sem debater a distinção jurídica com regime de exceção.",
+          "candidatos_alinhados": {
+            "zema": 3,
+            "bolsonaro": 2
+          }
+        },
+        {
+          "id": "e",
+          "texto": "Doutrina de 'Direito Penal do Inimigo' para o combate ao crime organizado.",
+          "proposta_ref": "Missão: adoção da doutrina do Direito Penal do Inimigo (classificado 🔴, o ponto mais severo do conjunto analisado).",
+          "candidatos_alinhados": {
+            "missao": 3
+          }
+        },
+        {
+          "id": "f",
+          "texto": "Plebiscito sobre modelo penitenciário nos moldes de El Salvador, mas separando formalmente o que pode ir a voto popular do que fere cláusula pétrea.",
+          "proposta_ref": "Grassi: plebiscito sobre modelo penitenciário separando arquitetura/escala (votável) de suspensão de garantias (não votável, art. 60 §4º IV CF).",
+          "candidatos_alinhados": {
+            "grassi": 3
+          }
+        },
+        {
+          "id": "g",
+          "texto": "Regime jurídico específico de \"terrorismo doméstico\" com penas mínimas elevadas e monitoramento obrigatório de organizações com domínio territorial.",
+          "proposta_ref": "Caiado: novo regime jurídico de terrorismo doméstico, pena mínima 45 anos, REDAD (monitoramento amplo).",
+          "candidatos_alinhados": {
+            "caiado": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "eixo": "Saúde",
+      "tipo": "tese",
+      "texto": "A fila do SUS deveria ser organizada por critério clínico de risco (com prontuário eletrônico integrado), em vez de ordem cronológica de chegada.",
+      "posicoes": {
+        "up": {
+          "stance": "neutro",
+          "peso": 1,
+          "proposta": "Defende SUS fortalecido com controle social, sem propor especificamente fila por risco clínico."
+        },
+        "pstu": {
+          "stance": "neutro",
+          "peso": 1,
+          "proposta": "Defende SUS 100% estatal; foco em extinguir gestão privada, não no critério de fila."
+        },
+        "lula": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Fila digital ordenada por risco clínico com IA e prontuário via Rede Nacional de Dados em Saúde."
+        },
+        "grassi": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Fila nacional única e pública por procedimento, com critério clínico e posição consultável pelo paciente."
+        },
+        "zema": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Prontuário nacional integrado e uso complementar do setor privado."
+        },
+        "missao": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Substituir fila cronológica por estratificação de risco clínico e prontuário eletrônico nacional interoperável (ENER/PRONTO)."
+        },
+        "caiado": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Substituir progressivamente a fila cronológica do SUS por sistema de regulação com prioridade clínica dinâmica."
+        },
+        "bolsonaro": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Foco em correção da tabela SUS e telessaúde, sem propor mudança explícita no critério de fila."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre organização da fila do SUS."
+        },
+        "pcb": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Foco em estatização da gestão da saúde, sem propor critério de fila."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre organização da fila do SUS."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre organização da fila do SUS."
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "eixo": "Saúde",
+      "tipo": "tese",
+      "texto": "O SUS deveria ser 100% estatal, sem participação de organizações sociais, fundações ou parcerias público-privadas na gestão de unidades de saúde.",
+      "posicoes": {
+        "up": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Defende SUS fortalecido com controle social (linha de reforço do caráter público)."
+        },
+        "pstu": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Extinguir gestão privada da saúde pública (Organizações Sociais, Fundações, PPPs)."
+        },
+        "lula": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Dar continuidade à parceria com hospitais privados em troca de oferta de exames/cirurgias ao SUS."
+        },
+        "grassi": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Permitir planos de saúde com cobertura variável e ampliar parcerias público-privadas."
+        },
+        "zema": {
+          "stance": "discorda",
+          "peso": 3,
+          "proposta": "Ampliar parcerias público-privadas em toda a administração, incluindo saúde."
+        },
+        "missao": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Eixo de saúde do Missão foca no modelo de fila e prontuário, não trata diretamente da gestão."
+        },
+        "caiado": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Propõe redes nacionais de terapias avançadas e parcerias técnicas, sem restringir gestão a modelo 100% estatal."
+        },
+        "bolsonaro": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Fortalece a Rede Nacional de Hospitais Inteligentes (EBSERH) dentro do modelo público-privado já vigente, sem propor extinção de OS/PPP."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre gestão da saúde (OS/PPP) no documento analisado."
+        },
+        "pcb": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Estatizar hospitais e planos de saúde privados; proibir comunidades terapêuticas."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta explícita sobre modelo de gestão do SUS, além da validação ampla de diplomas médicos."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre gestão da saúde no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "eixo": "Direitos e Costumes",
+      "tipo": "tese",
+      "texto": "As redes sociais e plataformas digitais deveriam ser mais reguladas pelo Estado para combater desinformação e discurso de ódio, mesmo com risco de tensão com a liberdade de expressão.",
+      "posicoes": {
+        "up": {
+          "stance": "concorda",
+          "peso": 1,
+          "proposta": "Linha geral de controle social sobre grandes meios de comunicação."
+        },
+        "pstu": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Eixo não é central no programa do PSTU."
+        },
+        "lula": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Avançar na regulação de redes sociais contra desinformação e discurso de ódio, preservando liberdade de expressão."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica de regulação de plataformas no documento."
+        },
+        "zema": {
+          "stance": "discorda",
+          "peso": 3,
+          "proposta": "Vedar moderação de opiniões e exclusão de perfis, inclusive por ordem judicial (classificado 🔴)."
+        },
+        "missao": {
+          "stance": "neutro",
+          "peso": 1,
+          "proposta": "Foco institucional em novo marco legal de imprensa, não em moderação de plataformas."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Foco em auditoria de reconhecimento facial/videomonitoramento usado pela segurança pública, não em moderação de conteúdo em redes sociais."
+        },
+        "bolsonaro": {
+          "stance": "discorda",
+          "peso": 3,
+          "proposta": "Acabar com qualquer estrutura estatal que funcione como \"Ministério da Verdade\" e revogar atos do governo atual sobre moderação."
+        },
+        "cury": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Regulação de conteúdo nocivo sobre padrões de beleza para adolescentes, comparável ao Digital Services Act europeu."
+        },
+        "pcb": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre regulação de redes sociais no documento analisado."
+        },
+        "pco": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Cancelar a concessão da Rede Globo e de outros grandes meios \"por crimes contra o País\" — linha de forte controle estatal sobre mídia (embora focado em radiodifusão, não redes sociais)."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre regulação de redes sociais no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "eixo": "Meio Ambiente",
+      "tipo": "multipla_escolha",
+      "texto": "Como deveria funcionar o licenciamento ambiental para obras de infraestrutura?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "Via rápida geral de licenciamento, com prazos definidos e mais céleres para atividades de baixo risco.",
+          "proposta_ref": "Zema: Nova Lei do Licenciamento Ambiental com prazos definidos para atividades de baixo risco.",
+          "candidatos_alinhados": {
+            "zema": 3,
+            "cury": 1,
+            "caiado": 3
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Licença Ambiental Especial (equipe técnica dedicada) usada de forma ostensiva para acelerar especificamente projetos estratégicos de infraestrutura.",
+          "proposta_ref": "Missão: implementação plena da Lei Geral do Licenciamento Ambiental, com uso ostensivo da Licença Ambiental Especial (LAE) para acelerar projetos estratégicos.",
+          "candidatos_alinhados": {
+            "missao": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "eixo": "Cultura",
+      "tipo": "multipla_escolha",
+      "texto": "Qual deveria ser a linha geral de política cultural?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "Nacionalizar companhias de música e cinema, com provedores de conteúdo público sob controle popular.",
+          "proposta_ref": "UP: nacionalizar companhias de música e cinema; criar provedores de conteúdo público (classificado 🔴).",
+          "candidatos_alinhados": {
+            "up": 3
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Ampliar a captação privada de recursos, condicionada a critérios de governança e resultados.",
+          "proposta_ref": "Zema: ampliar captação privada e condicionar repasses a critérios de governança e resultados.",
+          "candidatos_alinhados": {
+            "zema": 3
+          }
+        },
+        {
+          "id": "c",
+          "texto": "Criar teto progressivo de captação para grandes produtores, com reserva de orçamento para novos talentos.",
+          "proposta_ref": "Missão: critérios objetivos de avaliação, teto progressivo de captação, reserva de orçamento para novos talentos.",
+          "candidatos_alinhados": {
+            "missao": 3
+          }
+        },
+        {
+          "id": "d",
+          "texto": "Aperfeiçoar os mecanismos já existentes (Lei Rouanet, Lei Aldir Blanc), com mais transparência e desconcentração regional.",
+          "proposta_ref": "Lula: aperfeiçoar Lei Rouanet e Lei Aldir Blanc com transparência e desconcentração regional; regulamentar direitos autorais no uso por IA.",
+          "candidatos_alinhados": {
+            "lula": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "eixo": "Combate à Corrupção",
+      "tipo": "multipla_escolha",
+      "texto": "Qual deveria ser o principal instrumento de combate à corrupção?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "Confiscar bens e cassar direitos políticos de condenados por corrupção, reduzindo salários e benefícios de autoridades.",
+          "proposta_ref": "UP: confiscar bens e cassar direitos políticos de corruptos após condenação; reduzir salários/benefícios de autoridades.",
+          "candidatos_alinhados": {
+            "up": 3
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Restringir o foro privilegiado apenas ao Presidente e criar sindicância patrimonial automática quando houver variação patrimonial incompatível com a renda declarada.",
+          "proposta_ref": "Zema: restringir foro por prerrogativa de função ao Presidente; sindicância patrimonial automática na CGU.",
+          "candidatos_alinhados": {
+            "zema": 3,
+            "bolsonaro": 1
+          }
+        },
+        {
+          "id": "c",
+          "texto": "Criar autarquia federal independente, com fiscais em cada município, podendo o STJ dissolver mandatos municipais capturados por facções/milícias.",
+          "proposta_ref": "Missão: autarquia federal independente com comissários municipais; STJ pode decretar dissolução de mandato eletivo municipal capturado por facções (classificado 🔴).",
+          "candidatos_alinhados": {
+            "missao": 3
+          }
+        },
+        {
+          "id": "d",
+          "texto": "Aprofundar o plano de integridade já em curso, fortalecendo CGU, Portal da Transparência (com IA) e Ouvidoria-Geral da União.",
+          "proposta_ref": "Lula: dar sequência ao Plano de Integridade e Combate à Corrupção 2025–2027, fortalecendo prevenção, investigação e responsabilização, com Portal da Transparência baseado em dados abertos e IA.",
+          "candidatos_alinhados": {
+            "lula": 3,
+            "caiado": 2,
+            "cury": 1,
+            "dc": 1
+          }
+        },
+        {
+          "id": "e",
+          "texto": "Confiscar bens obtidos por corrupção e investigar/punir tanto corruptos quanto corruptores.",
+          "proposta_ref": "PSTU: investigação e punição de corruptos e corruptores, com confisco dos bens obtidos por meio da corrupção.",
+          "candidatos_alinhados": {
+            "pstu": 2
+          }
+        },
+        {
+          "id": "f",
+          "texto": "Auditar e publicar o cumprimento de leis de transparência já vigentes, com efeito sobre gratificação e permanência de dirigentes que não cumprirem.",
+          "proposta_ref": "Grassi: auditar e publicar o grau de cumprimento da Lei 14.534/2023 (interoperabilidade de bases federais), com efeito sobre gratificação/permanência do dirigente.",
+          "candidatos_alinhados": {
+            "grassi": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "eixo": "Gestão Pública",
+      "tipo": "tese",
+      "texto": "A estabilidade do servidor público deveria ser flexibilizada, permitindo demissão por baixo desempenho e novos vínculos de trabalho sem estabilidade ampla.",
+      "posicoes": {
+        "up": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Sem proposta equivalente; linha geral de reforço de carreiras públicas via concurso."
+        },
+        "pstu": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Linha geral de defesa do funcionalismo público estável."
+        },
+        "lula": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta central sobre estabilidade/demissão no eixo de gestão pública."
+        },
+        "grassi": {
+          "stance": "neutro",
+          "peso": 1,
+          "proposta": "Foco em auditoria de cumprimento de leis já existentes, não em flexibilizar estabilidade."
+        },
+        "zema": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Regulamentar demissão por baixo desempenho e instituir novos vínculos sem estabilidade ampla."
+        },
+        "missao": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Reformar funcionalismo como parte da racionalização do superávit financeiro."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta explícita sobre flexibilizar estabilidade do servidor."
+        },
+        "bolsonaro": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Foco em reduzir número de ministérios e cargos comissionados, sem propor fim da estabilidade ampla."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Foco em digitalização e uso de IA na gestão, sem propor mudança na estabilidade."
+        },
+        "pcb": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Linha geral de defesa do funcionalismo público estável, coerente com o restante do programa."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Programa trata de privilégios de altos cargos (militares, juízes), não de estabilidade geral do servidor."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta explícita sobre estabilidade do servidor."
+        }
+      }
+    },
+    {
+      "id": "q18",
+      "eixo": "Infraestrutura",
+      "tipo": "multipla_escolha",
+      "texto": "Qual deveria ser a linha geral para transportes e infraestrutura no Brasil?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "Estatizar 100% do transporte coletivo urbano e adotar tarifa zero.",
+          "proposta_ref": "PSTU: estatizar transporte urbano, reverter concessões e implantar tarifa zero (classificado 🔴). UP também propõe estatizar 100% do transporte coletivo.",
+          "candidatos_alinhados": {
+            "pstu": 3,
+            "up": 2,
+            "pcb": 2
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Concentrar planejamento em uma única pasta, modernizar concessões/PPPs e blindar agências reguladoras da captura política.",
+          "proposta_ref": "Zema: unificar planejamento de modais, modernizar concessões em toda a malha, blindar agências reguladoras.",
+          "candidatos_alinhados": {
+            "zema": 3,
+            "caiado": 1,
+            "dc": 2,
+            "cury": 2
+          }
+        },
+        {
+          "id": "c",
+          "texto": "Ampliar malha ferroviária e portos usando licenciamento ambiental especial para acelerar obras estratégicas.",
+          "proposta_ref": "Missão: ampliar malha ferroviária para 40 mil km, expandir portos, usar Licença Ambiental Especial para acelerar projetos estratégicos.",
+          "candidatos_alinhados": {
+            "missao": 3
+          }
+        },
+        {
+          "id": "d",
+          "texto": "Expandir a atuação da Petrobras (exploração, distribuição, fertilizantes) e buscar autonomia do ciclo de combustível nuclear para uso pacífico.",
+          "proposta_ref": "Lula: expandir investimentos da Petrobras e autonomia do ciclo do combustível nuclear condicionada a viabilidade técnica/ambiental.",
+          "candidatos_alinhados": {
+            "lula": 3
+          }
+        },
+        {
+          "id": "e",
+          "texto": "Retomar corredores ferroviários de carga permitindo que o setor privado construa e opere ferrovia própria.",
+          "proposta_ref": "Grassi: retomar corredores ferroviários de carga e ampliar o regime de autorização ferroviária.",
+          "candidatos_alinhados": {
+            "grassi": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "eixo": "Direitos e Costumes",
+      "tipo": "tese",
+      "texto": "O aborto deveria ser descriminalizado e legalizado, tratado como questão de saúde pública.",
+      "posicoes": {
+        "up": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Descriminalizar e legalizar o aborto, na ótica da saúde pública."
+        },
+        "pstu": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Legalizar o aborto, com acesso gratuito e seguro pelo SUS, contra qualquer interferência religiosa."
+        },
+        "lula": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização do aborto no documento analisado."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização do aborto no documento analisado."
+        },
+        "zema": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização do aborto no documento analisado."
+        },
+        "missao": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização do aborto no documento analisado."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização do aborto no documento analisado."
+        },
+        "bolsonaro": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização do aborto no documento analisado."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização do aborto no documento analisado."
+        },
+        "pcb": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Legalizar o aborto com atendimento garantido na rede pública; criminalizar a misoginia como conduta discriminatória."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização do aborto no documento analisado."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização do aborto no documento analisado, apesar da identidade cristã-conservadora do partido."
+        }
+      }
+    },
+    {
+      "id": "q17",
+      "eixo": "Defesa Nacional",
+      "tipo": "tese",
+      "texto": "O Brasil deveria fixar constitucionalmente um piso de gastos com defesa (ex: 2% do PIB), vinculando parte à modernização das Forças Armadas.",
+      "posicoes": {
+        "up": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica de defesa no documento."
+        },
+        "pstu": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica de defesa no documento."
+        },
+        "lula": {
+          "stance": "neutro",
+          "peso": 2,
+          "proposta": "Fortalecer Base Industrial de Defesa e defesa cibernética, sem propor piso constitucional vinculado."
+        },
+        "grassi": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Apoiar a PEC 55/2023 (piso de 2% do PIB, 35% vinculado a modernização), mas citando nominalmente a objeção técnica de economista contrário à vinculação orçamentária."
+        },
+        "zema": {
+          "stance": "neutro",
+          "peso": 1,
+          "proposta": "Foco em doutrina de operações conjuntas e cooperação com EUA, não em piso orçamentário."
+        },
+        "missao": {
+          "stance": "neutro",
+          "peso": 1,
+          "proposta": "Foco em segurança jurídica para agentes de inteligência, não em piso orçamentário de defesa."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre piso orçamentário de defesa no documento analisado."
+        },
+        "bolsonaro": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Foco em concentrar investimentos das Forças Armadas em drones e IA, sem propor piso constitucional."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre defesa no documento analisado."
+        },
+        "pcb": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Propõe estatizar empresas de defesa e encerrar acordos militares com os EUA, não um piso de gastos."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre defesa no documento analisado."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre defesa no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q20",
+      "eixo": "Trabalho e Emprego",
+      "tipo": "multipla_escolha",
+      "texto": "O que o governo federal deveria fazer em relação à jornada de trabalho?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "Aprovar o fim da escala 6x1 e reduzir a jornada máxima para 40 horas semanais, sem redução salarial.",
+          "proposta_ref": "Lula: fim da escala 6x1 e redução da jornada para 40h semanais, sem redução salarial, nos termos aprovados na Câmara.",
+          "candidatos_alinhados": {
+            "lula": 3
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Reduzir a jornada para 36 horas semanais, com fim imediato da escala 6x1 e aumento de 100% do salário mínimo.",
+          "proposta_ref": "PSTU: redução da jornada para 36h semanais sem redução salarial; fim da escala 6x1; aumento de 100% no salário mínimo.",
+          "candidatos_alinhados": {
+            "pstu": 3,
+            "pco": 2
+          }
+        },
+        {
+          "id": "c",
+          "texto": "Reduzir a jornada para 30 horas semanais (6h/dia), como parte de um programa de redistribuição do trabalho e elevação geral de salários.",
+          "proposta_ref": "UP: redução da jornada para 30h semanais sem redução de salário, elevação geral de pisos salariais e garantia de emprego.",
+          "candidatos_alinhados": {
+            "up": 3,
+            "pcb": 2
+          }
+        },
+        {
+          "id": "d",
+          "texto": "Manter a jornada atual, priorizando a flexibilização das regras para que empregado e empregador negociem diretamente.",
+          "proposta_ref": "Zema: prevalência do negociado sobre o legislado; flexibilizar jornada e remuneração fora da CLT.",
+          "candidatos_alinhados": {
+            "zema": 3,
+            "bolsonaro": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "eixo": "Finanças Públicas e Tributação",
+      "tipo": "multipla_escolha",
+      "texto": "Além da reforma tributária do consumo já aprovada, qual outra mudança tributária o país deveria adotar?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "Substituir nove tributos federais por um único imposto sobre movimentação bancária, zerando a contribuição patronal ao INSS.",
+          "proposta_ref": "Grassi: Imposto Único Federal (IUF), substituindo 9 tributos federais por ~2% sobre lançamentos bancários.",
+          "candidatos_alinhados": {
+            "grassi": 3
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Tributar progressivamente grandes fortunas, heranças acima de um teto e lucros distribuídos, para que os mais ricos paguem mais.",
+          "proposta_ref": "UP: taxação de grandes fortunas como proposta central de financiamento. PSTU: tributação fortemente progressiva sobre lucros e grandes fortunas.",
+          "candidatos_alinhados": {
+            "up": 3,
+            "pstu": 3,
+            "pcb": 3
+          }
+        },
+        {
+          "id": "c",
+          "texto": "Reduzir o IRPJ de 34% para 25%, desonerar a folha de pagamento e simplificar obrigações acessórias.",
+          "proposta_ref": "Zema: reduzir gradualmente o IR de empresas para aproximar de economias desenvolvidas; simplificar apuração.",
+          "candidatos_alinhados": {
+            "zema": 3,
+            "bolsonaro": 1
+          }
+        },
+        {
+          "id": "d",
+          "texto": "Isentar o Imposto de Renda até 5 salários mínimos, compensando a perda de arrecadação com tributação de super-ricos e ganhos financeiros.",
+          "proposta_ref": "Lula: isenção de IR até 5 salários mínimos, compensada por tributação de super-ricos, offshores e fundos exclusivos. Grassi propõe exatamente a mesma cifra: elevar o limite de isenção do IRPF de R$5.000 para 5 salários mínimos — convergência direta com a proposta de Lula, apesar dos dois virem de posições políticas bem diferentes.",
+          "candidatos_alinhados": {
+            "lula": 3,
+            "grassi": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "eixo": "Segurança Pública",
+      "tipo": "multipla_escolha",
+      "texto": "Em relação ao modelo penitenciário de segurança máxima nos moldes de El Salvador, o que o Brasil deveria fazer?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "Adotar imediatamente o modelo, criando superprisões com regime de restrição severa para lideranças de facções.",
+          "proposta_ref": "Zema: construir superpresídios de segurança máxima inspirados em El Salvador (classificado 🔴, sem debater a distinção jurídica com regime de exceção). Missão vai além: superpresídios modelo CECOT somados à doutrina de 'Direito Penal do Inimigo' para membros de facções (classificado 🔴, o ponto mais severo do conjunto analisado).",
+          "candidatos_alinhados": {
+            "zema": 3,
+            "missao": 3,
+            "caiado": 3,
+            "bolsonaro": 3
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Submeter a adoção do modelo a um plebiscito nacional, separando o que pode ir a voto popular (arquitetura, escala, regime de custódia) do que fere cláusulas pétreas (suspensão de garantias individuais).",
+          "proposta_ref": "Grassi: plebiscito sobre modelo penitenciário, separando o que pode e o que não pode ir a voto (art. 60 §4º IV, CF), com atribuição correta de competência ao Congresso (classificado 🟢).",
+          "candidatos_alinhados": {
+            "grassi": 3
+          }
+        },
+        {
+          "id": "c",
+          "texto": "Expandir o sistema penitenciário federal existente com regime disciplinar mais rígido para lideranças, sem copiar o modelo salvadorenho.",
+          "proposta_ref": "Lula: expandir presídios federais de segurança máxima e Lei Antifacção, sem adotar o modelo salvadorenho.",
+          "candidatos_alinhados": {
+            "lula": 3,
+            "dc": 2
+          }
+        },
+        {
+          "id": "d",
+          "texto": "Rejeitar o modelo — que combina encarceramento em massa com supressão do devido processo — e investir em prevenção e desmilitarização.",
+          "proposta_ref": "UP/PSTU: desmilitarização das polícias e oposição ao endurecimento penal e à redução de garantias.",
+          "candidatos_alinhados": {
+            "up": 3,
+            "pstu": 3,
+            "pcb": 2,
+            "pco": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "eixo": "Educação",
+      "tipo": "tese",
+      "texto": "A autonomia universitária (incluindo eleição interna de reitores) deveria ser reduzida em favor de maior controle técnico externo ou alinhamento a prioridades nacionais definidas pelo governo federal.",
+      "posicoes": {
+        "up": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Linha geral de defesa da gestão democrática e eleição de diretores/grêmios no eixo educacional."
+        },
+        "pstu": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Linha geral de defesa da gestão pública sem interferência de terceiro setor na educação."
+        },
+        "lula": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Manutenção de ProUni/FIES e Institutos Federais sem proposta de redução de autonomia universitária."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição sobre autonomia/gestão universitária no documento analisado."
+        },
+        "zema": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Substituir eleição interna de reitores por processo técnico e transparente com conselhos externos (classificado 🔴)."
+        },
+        "missao": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Substituir a autonomia universitária por um modelo de alinhamento estratégico com prioridades nacionais (classificado 🔴)."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição sobre autonomia/gestão universitária no documento analisado."
+        },
+        "bolsonaro": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre autonomia universitária no documento analisado."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição sobre autonomia universitária no documento analisado."
+        },
+        "pcb": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre autonomia universitária no documento analisado."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Programa foca em acesso (fim de vestibulares), não em governança/autonomia universitária."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição sobre autonomia universitária no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q24",
+      "eixo": "Desenvolvimento Econômico",
+      "tipo": "multipla_escolha",
+      "texto": "Qual deveria ser a política do governo para a Petrobras e o setor energético?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "Estatizar 100% da Petrobras e das demais empresas de energia, extinguindo concessões privadas no setor.",
+          "proposta_ref": "UP: recuperar refinarias privatizadas e reestatizar. PSTU: Petrobras 100% estatal e sob controle dos trabalhadores, reversão da privatização em mineração/energia/siderurgia.",
+          "candidatos_alinhados": {
+            "up": 2,
+            "pstu": 3,
+            "pcb": 2,
+            "pco": 3
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Ampliar os investimentos da Petrobras em exploração, refino e fertilizantes, mantendo-a pública com atuação integrada.",
+          "proposta_ref": "Lula: expandir investimentos da Petrobras em exploração onshore/offshore, retorno à distribuição de combustíveis e produção nacional de fertilizantes.",
+          "candidatos_alinhados": {
+            "lula": 3
+          }
+        },
+        {
+          "id": "c",
+          "texto": "Desverticalizar a Petrobras, abrindo o setor à concorrência e privatizando ativos onde o mercado for mais eficiente.",
+          "proposta_ref": "Zema: separar operações de produção, refino, transporte e logística da Petrobras em empresas distintas.",
+          "candidatos_alinhados": {
+            "zema": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "eixo": "Agropecuária e Terras Indígenas",
+      "tipo": "multipla_escolha",
+      "texto": "Qual deveria ser a política federal para a questão agrária?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "Nacionalizar a terra e/ou expropriar grandes latifúndios do agronegócio para redistribuição via cooperativas, sem indenização de mercado.",
+          "proposta_ref": "UP: nacionalizar a terra, acabar com propriedade privada da terra (classificado 🔴). PSTU: expropriação de grandes propriedades rurais e do agronegócio.",
+          "candidatos_alinhados": {
+            "up": 3,
+            "pstu": 3,
+            "pco": 3
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Avançar na reforma agrária dentro dos marcos constitucionais, assentando famílias acampadas e ampliando crédito fundiário.",
+          "proposta_ref": "Lula: continuar a política de reforma agrária, assentando famílias acampadas e ampliando acesso ao crédito fundiário.",
+          "candidatos_alinhados": {
+            "lula": 3
+          }
+        },
+        {
+          "id": "c",
+          "texto": "Suspender novos assentamentos enquanto os existentes não atingirem níveis de produtividade compatíveis com imóveis rurais privados.",
+          "proposta_ref": "Missão: não criar novos assentamentos enquanto os existentes não atingirem produtividade compatível; reformular o Decreto 11.637/2023.",
+          "candidatos_alinhados": {
+            "missao": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "eixo": "Segurança Pública",
+      "tipo": "tese",
+      "texto": "A maioridade penal deveria ser reduzida de 18 para 16 anos para crimes graves/hediondos.",
+      "posicoes": {
+        "up": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Linha geral de desmilitarização e oposição ao endurecimento penal, sem propor redução de maioridade."
+        },
+        "pstu": {
+          "stance": "discorda",
+          "peso": 3,
+          "proposta": "Posição explícita: 'Contra a redução da maioridade penal.'"
+        },
+        "lula": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Sem proposta de redução de maioridade penal; foco em integração federativa via SUSP e Lei Antifacção."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem menção à maioridade penal no documento analisado."
+        },
+        "zema": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Reduzir a maioridade penal para 16 anos, com possibilidade excepcional de imputação penal ainda mais jovem em casos de crimes graves ou reincidência."
+        },
+        "missao": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "O eixo de segurança do Missão foca na doutrina do Direito Penal do Inimigo para adultos/facções, sem propor redução de maioridade penal."
+        },
+        "caiado": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "PEC reduzindo a maioridade penal para 16 anos em crimes graves específicos (homicídio, tortura, estupro)."
+        },
+        "bolsonaro": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Apoiar e sancionar a redução da maioridade penal de 18 para 16 anos, com punição a maiores de 14 em crimes gravíssimos."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre maioridade penal no documento analisado."
+        },
+        "pcb": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Linha geral de fim da guerra às drogas e desmilitarização, coerente com oposição ao endurecimento penal."
+        },
+        "pco": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Linha geral de defesa dos direitos dos trabalhadores e oposição ao aparato repressivo do Estado."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre maioridade penal no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q27",
+      "eixo": "Reforma Institucional",
+      "tipo": "tese",
+      "texto": "O número de municípios brasileiros deveria ser reduzido por fusões/incorporações para ganhar escala administrativa e fiscal.",
+      "posicoes": {
+        "up": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "O programa UP não trata de fusão de municípios."
+        },
+        "pstu": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "O programa PSTU não trata de fusão de municípios."
+        },
+        "lula": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta de fusão; foco em fortalecer cooperação federativa e infraestrutura pública digital compartilhada."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "O programa Grassi não menciona fusão de municípios."
+        },
+        "zema": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Programa de fusão progressiva de municípios pequenos para ganhar escala de serviços."
+        },
+        "missao": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Grande Consolidação Municipal: reduzir o número de municípios de 5.570 para cerca de 1.656, com fusões baseadas em viabilidade fiscal, geográfica, econômica e urbana, preservando sedes antigas como distritos."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre fusão de municípios no documento analisado."
+        },
+        "bolsonaro": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre fusão de municípios no documento analisado."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre fusão de municípios no documento analisado."
+        },
+        "pcb": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre fusão de municípios no documento analisado."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre fusão de municípios no documento analisado."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre fusão de municípios no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q28",
+      "eixo": "Desenvolvimento Econômico",
+      "tipo": "multipla_escolha",
+      "texto": "Qual deveria ser a abordagem do Brasil para inteligência artificial e soberania digital?",
+      "opcoes": [
+        {
+          "id": "a",
+          "texto": "O Estado deve criar plataformas digitais públicas (transporte, entrega, comércio) sob gestão democrática de conselhos de trabalhadores, com auditoria social de algoritmos.",
+          "proposta_ref": "PSTU: gestão democrática da infraestrutura digital por conselhos de trabalhadores e usuários, com poder de auditoria sobre algoritmos.",
+          "candidatos_alinhados": {
+            "pstu": 3
+          }
+        },
+        {
+          "id": "b",
+          "texto": "Investir em infraestrutura computacional soberana (supercomputadores nacionais) e regular IA para proteger direitos autorais e trabalhadores.",
+          "proposta_ref": "Lula: infraestrutura computacional soberana e modelos de linguagem em português; regulamentar direitos autorais no uso de conteúdo por IA.",
+          "candidatos_alinhados": {
+            "lula": 3,
+            "caiado": 1,
+            "bolsonaro": 1,
+            "cury": 2
+          }
+        },
+        {
+          "id": "c",
+          "texto": "Criar zonas econômicas especiais de alta tecnologia com regime regulatório próprio e um laboratório nacional de IA com capital privado.",
+          "proposta_ref": "Missão: Zonas Econômicas de Alta Inteligência (ZEAIs) e cluster soberano de GPUs (Projeto Abaporu), com governança independente e capital privado.",
+          "candidatos_alinhados": {
+            "missao": 3
+          }
+        },
+        {
+          "id": "d",
+          "texto": "Evitar regulação precoce da IA, deixando o mercado definir os padrões.",
+          "proposta_ref": "Zema: evitar regulação precoce e ampla da IA, regulando apenas onde houver dano concreto comprovado.",
+          "candidatos_alinhados": {
+            "zema": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "eixo": "Trabalho e Emprego",
+      "tipo": "tese",
+      "texto": "O vínculo empregatício formal (CLT) deveria ser reconhecido para trabalhadores de aplicativos (entregadores, motoristas), com direitos trabalhistas plenos.",
+      "posicoes": {
+        "up": {
+          "stance": "concorda",
+          "peso": 1,
+          "proposta": "Linha geral de combate à pejotização e ampliação de direitos trabalhistas."
+        },
+        "pstu": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Reconhecimento do vínculo empregatício pleno para trabalhadores de aplicativo, rejeitando o PLP 152 por 'legalizar a precarização'."
+        },
+        "lula": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Consolidar sistema de proteção a trabalhadores de plataforma, normatizando a relação de trabalho e direitos laborais/previdenciários, sem detalhar se via vínculo CLT pleno ou categoria intermediária."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "O programa menciona crédito para trabalhadores de aplicativo comprarem veículos, mas não trata de reconhecimento de vínculo empregatício."
+        },
+        "zema": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Linha geral de preservação do trabalho autônomo e flexibilização das relações trabalhistas, sem vínculo empregatício compulsório."
+        },
+        "missao": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "O programa Missão não aborda trabalhadores de aplicativo."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre vínculo empregatício de trabalhadores de aplicativo no documento analisado."
+        },
+        "bolsonaro": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Garantir manutenção das oportunidades de renda por aplicativo com proteção social/previdenciária, sem vínculo CLT pleno."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre vínculo empregatício de trabalhadores de aplicativo no documento analisado."
+        },
+        "pcb": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta explícita sobre trabalhadores de aplicativo no documento analisado."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta explícita sobre trabalhadores de aplicativo no documento analisado."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre vínculo empregatício de trabalhadores de aplicativo no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q30",
+      "eixo": "Meio Ambiente",
+      "tipo": "tese",
+      "texto": "O Brasil deveria adotar meta formal de desmatamento líquido zero na Amazônia até 2030.",
+      "posicoes": {
+        "up": {
+          "stance": "concorda",
+          "peso": 1,
+          "proposta": "Alinhado à meta de desmatamento líquido zero, sem detalhamento próprio equivalente ao de Lula nesse eixo."
+        },
+        "pstu": {
+          "stance": "concorda",
+          "peso": 1,
+          "proposta": "Alinhado à meta de desmatamento líquido zero, sem detalhamento próprio equivalente ao de Lula nesse eixo."
+        },
+        "lula": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Reafirmar a meta de desmatamento líquido zero até 2030."
+        },
+        "grassi": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Combater desmatamento ilegal com inteligência e rastreabilidade da cadeia produtiva, sem meta formal de desmatamento zero."
+        },
+        "zema": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Combater desmatamento ilegal como objetivo, sem meta de desmatamento zero."
+        },
+        "missao": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre meta de desmatamento no documento analisado."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre meta de desmatamento no documento analisado."
+        },
+        "bolsonaro": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre meta de desmatamento no documento analisado."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre meta de desmatamento no documento analisado."
+        },
+        "pcb": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Linha geral de reforço à fiscalização ambiental e combate ao garimpo ilegal, sem meta formal de desmatamento zero."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre meta de desmatamento no documento analisado."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre meta de desmatamento no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q31",
+      "eixo": "Educação",
+      "tipo": "tese",
+      "texto": "O Novo Ensino Médio e a BNCC deveriam ser revogados, com o currículo reconstruído por um processo liderado por sindicatos e entidades educacionais.",
+      "posicoes": {
+        "up": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Revogar reforma do Ensino Médio e reconstruir currículo via processo liderado por sindicatos/entidades."
+        },
+        "pstu": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Revogar a BNCC e o Novo Ensino Médio."
+        },
+        "lula": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre revogação do Novo Ensino Médio/BNCC no documento analisado."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre revogação do Novo Ensino Médio/BNCC no documento analisado."
+        },
+        "zema": {
+          "stance": "discorda",
+          "peso": 3,
+          "proposta": "Revisar a BNCC para torná-la mais objetiva e focada em aprendizagens essenciais, sem revogar o modelo."
+        },
+        "missao": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre revogação do Novo Ensino Médio/BNCC no documento analisado."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre revogação do Novo Ensino Médio/BNCC no documento analisado."
+        },
+        "bolsonaro": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre revogação do Novo Ensino Médio/BNCC no documento analisado."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre revogação do Novo Ensino Médio/BNCC no documento analisado."
+        },
+        "pcb": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre revogação do Novo Ensino Médio/BNCC no documento analisado."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre revogação do Novo Ensino Médio/BNCC no documento analisado."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre revogação do Novo Ensino Médio/BNCC no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q32",
+      "eixo": "Reforma Institucional",
+      "tipo": "tese",
+      "texto": "O financiamento de campanhas eleitorais deveria ser majoritariamente privado, com extinção do Fundo Partidário e do Fundo Eleitoral.",
+      "posicoes": {
+        "up": {
+          "stance": "discorda",
+          "peso": 3,
+          "proposta": "Vedar doações empresariais a campanhas, criar conselhos populares regionais com poder de orçamento."
+        },
+        "pstu": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre financiamento de campanhas no documento analisado."
+        },
+        "lula": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre financiamento de campanhas no documento analisado."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre financiamento de campanhas no documento analisado."
+        },
+        "zema": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Extinguir Fundo Partidário e Fundo Eleitoral, substituindo por financiamento privado com critérios de transparência, rastreabilidade e limites."
+        },
+        "missao": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre financiamento de campanhas no documento analisado."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre financiamento de campanhas no documento analisado."
+        },
+        "bolsonaro": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre financiamento de campanhas no documento analisado."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre financiamento de campanhas no documento analisado."
+        },
+        "pcb": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Alinhado à vedação de doações empresariais e à manutenção do financiamento público, sem detalhamento próprio equivalente ao de UP."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre financiamento de campanhas no documento analisado."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre financiamento de campanhas no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q33",
+      "eixo": "Segurança Pública",
+      "tipo": "tese",
+      "texto": "O governo federal deveria ampliar a rede de proteção específica a mulheres vítimas de violência doméstica (delegacias especializadas, monitoramento de agressores, casas de acolhimento).",
+      "posicoes": {
+        "up": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre rede de proteção à mulher no documento analisado."
+        },
+        "pstu": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre rede de proteção à mulher no documento analisado."
+        },
+        "lula": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Concluir 30 Casas da Mulher Brasileira e 15 Centros de Referência, ampliar Salas Lilás e monitoramento eletrônico de agressores."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre rede de proteção à mulher no documento analisado."
+        },
+        "zema": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Ampliar rede de delegacias da mulher com atuação 24h, expandir Patrulhas Maria da Penha e Salas Lilás."
+        },
+        "missao": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre rede de proteção à mulher no documento analisado."
+        },
+        "caiado": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Criar a Secretaria Nacional da Segurança da Mulher, da Criança e Minorias, com monitoramento nacional de agressores."
+        },
+        "bolsonaro": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Criar rede física de Centrais da Mulher e assistente de IA (ClarIA) integrando canais de denúncia e acolhimento."
+        },
+        "cury": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Programa Mulheres Vivas: botão de pânico, monitoramento por aplicativo e autonomia econômica feminina (Tese 12)."
+        },
+        "pcb": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre rede de proteção à mulher no documento analisado."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre rede de proteção à mulher no documento analisado."
+        },
+        "dc": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Criar rede nacional integrada entre saúde, assistência, segurança e justiça para atendimento a mulheres em situação de violência doméstica, com protocolos padronizados."
+        }
+      }
+    },
+    {
+      "id": "q34",
+      "eixo": "Agropecuária e Terras Indígenas",
+      "tipo": "tese",
+      "texto": "O governo federal deveria acelerar a demarcação de terras indígenas e a titulação de territórios quilombolas.",
+      "posicoes": {
+        "up": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Ampliar cotas e fortalecer territórios quilombolas, na linha de reparação histórica."
+        },
+        "pstu": {
+          "stance": "concorda",
+          "peso": 1,
+          "proposta": "Linha geral de defesa de terras indígenas/quilombolas contra exploração privada."
+        },
+        "lula": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Acelerar titulação de territórios quilombolas e demarcação/desintrusão de terras indígenas."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre demarcação/titulação no documento analisado."
+        },
+        "zema": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "O programa foca em permitir exploração econômica em terras indígenas já demarcadas, sem propor ritmo de novas demarcações."
+        },
+        "missao": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "O programa foca em marco de exploração mineral, sem propor ritmo de demarcação/titulação."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre demarcação/titulação no documento analisado."
+        },
+        "bolsonaro": {
+          "stance": "neutro",
+          "peso": 1,
+          "proposta": "Foca em autonomia produtiva de comunidades já demarcadas, sem propor ritmo de novas demarcações."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre demarcação/titulação no documento analisado."
+        },
+        "pcb": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta explícita sobre ritmo de demarcação, apesar da linha geral de proteção de terras indígenas."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre demarcação/titulação no documento analisado."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta sobre demarcação/titulação no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q35",
+      "eixo": "Segurança Pública",
+      "tipo": "tese",
+      "texto": "As drogas deveriam ser descriminalizadas, tratando o uso como questão de saúde pública em vez de crime.",
+      "posicoes": {
+        "up": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Substituir o paradigma penal de guerra às drogas por um paradigma de saúde pública e prevenção, com foco no combate à lavagem de dinheiro."
+        },
+        "pstu": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Descriminalizar as drogas e revogar a Lei 11.343/2006 (Lei Antidrogas), combinando com políticas de prevenção, tratamento e redução de danos."
+        },
+        "lula": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização de drogas no documento analisado."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização de drogas no documento analisado."
+        },
+        "zema": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização de drogas no documento analisado."
+        },
+        "missao": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização de drogas no documento analisado."
+        },
+        "caiado": {
+          "stance": "neutro",
+          "peso": 2,
+          "proposta": "Incorporar estratégias de redução de danos, vigilância epidemiológica e monitoramento de novas substâncias, sem descriminalização plena."
+        },
+        "bolsonaro": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Linha de enfrentamento penal a facções (designação narcoterrorista), incompatível com descriminalização."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização de drogas no documento analisado."
+        },
+        "pcb": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Descriminalizar o uso de drogas e legalizar a maconha em curto prazo."
+        },
+        "pco": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização de drogas no documento analisado."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem posição explícita sobre descriminalização de drogas no documento analisado."
+        }
+      }
+    },
+    {
+      "id": "q36",
+      "eixo": "Trabalho e Emprego",
+      "tipo": "tese",
+      "texto": "O Estado deveria proteger fortemente contra demissões, incluindo restrições legais ao desligamento de trabalhadores em massa.",
+      "posicoes": {
+        "up": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre restrição legal a demissões no documento analisado."
+        },
+        "pstu": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre restrição legal a demissões no documento analisado."
+        },
+        "lula": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre restrição legal a demissões no documento analisado."
+        },
+        "grassi": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre restrição legal a demissões no documento analisado."
+        },
+        "zema": {
+          "stance": "discorda",
+          "peso": 2,
+          "proposta": "Permitir que trabalhador e empregador ajustem jornada, remuneração e regras fora da CLT; prevalência da negociação direta."
+        },
+        "missao": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre restrição legal a demissões no documento analisado."
+        },
+        "caiado": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre restrição legal a demissões no documento analisado."
+        },
+        "bolsonaro": {
+          "stance": "discorda",
+          "peso": 1,
+          "proposta": "Defender a prevalência do negociado sobre o legislado, criticando o modelo de 'República Sindical'."
+        },
+        "cury": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre restrição legal a demissões no documento analisado."
+        },
+        "pcb": {
+          "stance": "concorda",
+          "peso": 2,
+          "proposta": "Resgatar estabilidade no emprego após 5 anos de vínculo, seguindo a Convenção 158 da OIT."
+        },
+        "pco": {
+          "stance": "concorda",
+          "peso": 3,
+          "proposta": "Proibir demissões, com ocupação de empresas que demitam ou ameacem fechar."
+        },
+        "dc": {
+          "stance": "sem_posicao",
+          "peso": 1,
+          "proposta": "Sem proposta específica sobre restrição legal a demissões no documento analisado."
+        }
+      }
+    }
+  ]
+}
