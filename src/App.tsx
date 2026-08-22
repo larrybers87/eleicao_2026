@@ -8,6 +8,7 @@ import ResultsScreen from './components/ResultsScreen'
 import PerfisScreen from './components/PerfisScreen'
 import PrivacyScreen from './components/PrivacyScreen'
 import WaveDivider from './components/WaveDivider'
+import { resetGlossaryHint } from './lib/glossaryHint'
 
 const questions = data.perguntas as Question[]
 const candidates = data.candidatos as Candidate[]
@@ -54,6 +55,10 @@ export default function App() {
   function handleStart() {
     setAnswers({})
     setPhase('quiz')
+    // Cada questionário novo (primeira vez OU depois de "Refazer") merece
+    // ver a dica do glossário de novo — não é uma dica de uso único na vida
+    // do navegador, é de uso único por tentativa (ver src/lib/glossaryHint.ts).
+    resetGlossaryHint()
   }
 
   function handleAnswer(questionId: string, answer: Answer | null) {
