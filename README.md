@@ -37,8 +37,6 @@ dados/          Pipeline de curadoria dos dados: teses.json e candidatos_perfis.
 dados/fontes/   PDFs originais dos planos de governo dos 12 candidatos (input do pipeline)
 identidade-visual/  Manual de marca (referência externa) usado só pra extrair as 3 cores e a
                      fonte do projeto — já encontram-se em `tailwind.config.js`, comentadas.
-historico/      Prompts e documentos de sessões anteriores, mantidos como registro — não
-                refletem necessariamente o estado atual do projeto.
 ```
 
 ### `dados/*.json`: fontes canônicas, cópias sincronizadas
@@ -73,7 +71,6 @@ Acesse `http://localhost:5173`.
 Na tela de resultado existe um card separado — checkbox desmarcado por padrão, envio só ao
 clicar em "Enviar" — para quem quiser contribuir anonimamente com estatísticas futuras. Sem essa
 ação explícita, o app continua 100% client-side (nada é enviado). Ver
-`historico/prompts/prompt_coleta_dados_optin_claude_code.md` para o requisito original e
 `src/components/PrivacyScreen.tsx` (rota `#privacidade`) para o texto de privacidade completo.
 
 Peças envolvidas:
