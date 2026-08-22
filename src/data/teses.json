@@ -173,7 +173,7 @@
         },
         {
           "id": "b",
-          "texto": "Suspender/renegociar unilateralmente o pagamento da dívida pública, com auditoria.",
+          "texto": "Suspender/renegociar unilateralmente o pagamento da dívida pública (moratória da dívida), com auditoria.",
           "proposta_ref": "UP/PSTU: suspender pagamento de juros/amortização da dívida com auditoria pública.",
           "candidatos_alinhados": {
             "up": 3,
@@ -192,7 +192,7 @@
         },
         {
           "id": "d",
-          "texto": "Substituir vários tributos federais por um imposto único de baixa alíquota sobre movimentação bancária.",
+          "texto": "Substituir vários tributos federais por um imposto único (Imposto Único Federal) de baixa alíquota sobre movimentação bancária.",
           "proposta_ref": "Grassi: Imposto Único Federal (~2% sobre débito/crédito bancário).",
           "candidatos_alinhados": {
             "grassi": 3
@@ -641,7 +641,7 @@
         },
         {
           "id": "d",
-          "texto": "Endurecimento penal com superprisões inspiradas no modelo salvadorenho.",
+          "texto": "Endurecimento penal com superprisões inspiradas no modelo salvadorenho (CECOT).",
           "proposta_ref": "Zema: superprisões no molde de El Salvador, sem debater a distinção jurídica com regime de exceção.",
           "candidatos_alinhados": {
             "zema": 3,
@@ -666,7 +666,7 @@
         },
         {
           "id": "g",
-          "texto": "Regime jurídico específico de \"terrorismo doméstico\" com penas mínimas elevadas e monitoramento obrigatório de organizações com domínio territorial.",
+          "texto": "Regime jurídico específico de \"terrorismo doméstico\" (REDAD) com penas mínimas elevadas e monitoramento obrigatório de organizações com domínio territorial.",
           "proposta_ref": "Caiado: novo regime jurídico de terrorismo doméstico, pena mínima 45 anos, REDAD (monitoramento amplo).",
           "candidatos_alinhados": {
             "caiado": 3
@@ -746,7 +746,7 @@
       "id": "q11",
       "eixo": "Saúde",
       "tipo": "tese",
-      "texto": "O SUS deveria ser 100% estatal, sem participação de organizações sociais, fundações ou parcerias público-privadas na gestão de unidades de saúde.",
+      "texto": "O SUS deveria ser 100% estatal, sem participação de organizações sociais, fundações ou parcerias público-privadas (PPPs) na gestão de unidades de saúde.",
       "posicoes": {
         "up": {
           "stance": "concorda",
@@ -1352,7 +1352,7 @@
       "id": "q22",
       "eixo": "Segurança Pública",
       "tipo": "multipla_escolha",
-      "texto": "Em relação ao modelo penitenciário de segurança máxima nos moldes de El Salvador, o que o Brasil deveria fazer?",
+      "texto": "Em relação ao modelo penitenciário de segurança máxima nos moldes de El Salvador (CECOT), o que o Brasil deveria fazer?",
       "opcoes": [
         {
           "id": "a",
@@ -1695,7 +1695,7 @@
         },
         {
           "id": "c",
-          "texto": "Criar zonas econômicas especiais de alta tecnologia com regime regulatório próprio e um laboratório nacional de IA com capital privado.",
+          "texto": "Criar zonas econômicas especiais de alta tecnologia (ZEAIs) com regime regulatório próprio e um laboratório nacional de IA com capital privado.",
           "proposta_ref": "Missão: Zonas Econômicas de Alta Inteligência (ZEAIs) e cluster soberano de GPUs (Projeto Abaporu), com governança independente e capital privado.",
           "candidatos_alinhados": {
             "missao": 3
