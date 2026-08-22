@@ -152,16 +152,28 @@ export default function App() {
 
       <footer className="bg-background-card border-t border-primary-100 py-4 px-4 text-center">
         <p className="text-xs text-slate-500 max-w-2xl mx-auto">
-          Ferramenta de caráter informativo e não-partidário, baseada em análise independente de planos
-          de governo públicos. Não substitui a leitura dos documentos originais.
+          Ferramenta de caráter informativo e não-partidário, criada de forma independente por
+          Larry Bertoncello, baseada em análise independente de planos de governo públicos. Não
+          substitui a leitura dos documentos originais.
         </p>
-        <button
-          type="button"
-          onClick={() => goToView('privacidade')}
-          className="text-xs text-primary-700 hover:text-primary-900 underline underline-offset-2 mt-2"
-        >
-          Privacidade
-        </button>
+        <div className="flex items-center justify-center gap-2 mt-2 text-xs">
+          <button
+            type="button"
+            onClick={() => goToView('privacidade')}
+            className="text-primary-700 hover:text-primary-900 underline underline-offset-2"
+          >
+            Privacidade
+          </button>
+          <span className="text-slate-300" aria-hidden="true">·</span>
+          <a
+            href="https://github.com/larrybers87/eleicao_2026"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary-700 hover:text-primary-900 underline underline-offset-2"
+          >
+            Código no GitHub
+          </a>
+        </div>
       </footer>
     </div>
   )

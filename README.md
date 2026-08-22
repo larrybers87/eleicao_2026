@@ -2,6 +2,28 @@
 
 Ferramenta de compatibilidade eleitoral para as eleições presidenciais brasileiras de 2026, inspirada no Wahl-O-Mat alemão e no smartvote suíço.
 
+🔗 Acesse: https://eleicao-2026-beta.vercel.app/
+
+## Sobre o projeto
+
+Você responde a um conjunto de teses sobre propostas de governo e o site calcula sua
+compatibilidade com os 12 candidatos presidenciais de 2026, com base nas posições que cada um
+assumiu em seu plano de governo público.
+
+- **Autor**: [Larry Bertoncello](https://github.com/larrybers87) — projeto pessoal e
+  independente, feito por iniciativa própria.
+- **Caráter não-partidário**: sem financiamento, vínculo ou aprovação de qualquer partido,
+  campanha ou candidato. As posições de cada candidato vêm da leitura direta dos planos de
+  governo (PDFs originais em `dados/fontes/`), não de discurso, entrevista ou histórico político
+  — ver "Algoritmo de compatibilidade" mais abaixo para o cálculo exato de compatibilidade.
+- **Erros acontecem**: a curadoria dos dados é manual (ver `dados/`) e passou por uma auditoria
+  de viés (`fairness-audit-report.md`), mas erros de leitura são possíveis. Encontrou um? [Abra
+  uma issue](https://github.com/larrybers87/eleicao_2026/issues) ou veja a seção
+  "Como adicionar novas perguntas ou candidatos" abaixo se quiser propor a correção você mesmo.
+- **Privacidade**: o site roda 100% no navegador — nenhuma resposta é enviada a servidor nenhum,
+  a menos que você opte explicitamente por contribuir de forma anônima com uma pesquisa na tela
+  de resultado. Ver seção "Coleta anônima opt-in" abaixo e a página `/#privacidade` do site.
+
 ## Estrutura do repositório
 
 ```
