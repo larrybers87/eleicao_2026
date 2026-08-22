@@ -13,3 +13,7 @@ __pycache__/
 # (já documentadas em tailwind.config.js). Não é consumido pelo app; mantido
 # localmente, não versionado, pra não pesar o repositório/clone.
 identidade-visual/*.pdf
+
+# Histórico de prompts — mantido localmente como registro pessoal, não
+# publicado no GitHub.
+historico/
