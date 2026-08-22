@@ -4,6 +4,10 @@ dist/
 .DS_Store
 __pycache__/
 *.pyc
+.vercel/
+.env
+.env.*
+!.env.example
 
 # Manual de marca (86MB) — referência externa só pra extrair cores/fonte
 # (já documentadas em tailwind.config.js). Não é consumido pelo app; mantido

@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/submit-response.ts": {
+      "maxDuration": 10
+    }
+  },
+  "regions": ["gru1"]
+}

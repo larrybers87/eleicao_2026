@@ -45,7 +45,14 @@ export default function WelcomeScreen({ onStart, totalQuestions, candidates }: P
       </div>
 
       <div className="bg-accent-50 border border-accent-300 rounded-xl p-4 max-w-lg w-full text-sm text-primary-900 text-left">
-        <strong>Privacidade:</strong> Suas respostas ficam apenas no seu navegador. Nenhum dado é enviado a servidores.
+        <strong>Privacidade:</strong> Suas respostas ficam apenas no seu navegador — nenhum dado é
+        enviado a servidores. Na tela final há uma opção separada e opcional para contribuir de
+        forma anônima com estatísticas futuras, mas nada é enviado a menos que você marque o
+        checkbox e clique em "Enviar".{' '}
+        <a href="#privacidade" className="underline underline-offset-2 hover:text-primary-700">
+          Saiba mais
+        </a>
+        .
       </div>
 
       <button

@@ -9,15 +9,17 @@ import {
   Legend,
   Tooltip,
 } from 'recharts'
-import type { CandidateResult, SemPosicaoEntry } from '../types'
+import type { Answer, CandidateResult, SemPosicaoEntry } from '../types'
 import GlossaryText from './GlossaryText'
 import { CandidateAvatar, AvatarStack } from './CandidateAvatar'
 import { CANDIDATE_COLORS, textColorFor, hexToRgba } from '../lib/candidateColors'
+import OptInSurvey from './OptInSurvey'
 
 interface Props {
   results: CandidateResult[]
   resultsSemImportancia: CandidateResult[]
   importantCount: number
+  answers: Record<string, Answer>
   onRestart: () => void
 }
 
@@ -47,7 +49,7 @@ function EspectroChip({ espectro }: { espectro: string }) {
   )
 }
 
-export default function ResultsScreen({ results, resultsSemImportancia, importantCount, onRestart }: Props) {
+export default function ResultsScreen({ results, resultsSemImportancia, importantCount, answers, onRestart }: Props) {
   const [selectedCandidateId, setSelectedCandidateId] = useState<string>(
     results[0]?.candidate.id ?? '',
   )
@@ -434,6 +436,10 @@ export default function ResultsScreen({ results, resultsSemImportancia, importan
           ))}
         </div>
       </section>
+
+      {/* Opt-in de coleta anônima — separado do resultado, checkbox desmarcado
+          por padrão, sem envio automático (ver PrivacyScreen para o texto completo). */}
+      {!noAnswers && <OptInSurvey answers={answers} results={results} />}
 
       {/* Restart */}
       <div className="flex justify-center pt-4 pb-8">

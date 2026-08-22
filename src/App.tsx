@@ -6,6 +6,7 @@ import WelcomeScreen from './components/WelcomeScreen'
 import QuizScreen from './components/QuizScreen'
 import ResultsScreen from './components/ResultsScreen'
 import PerfisScreen from './components/PerfisScreen'
+import PrivacyScreen from './components/PrivacyScreen'
 import WaveDivider from './components/WaveDivider'
 
 const questions = data.perguntas as Question[]
@@ -18,13 +19,16 @@ if (import.meta.env.DEV) {
 
 type Phase = 'welcome' | 'quiz' | 'results'
 
-// A aba "Perfil dos Candidatos" é uma tela de consulta separada do fluxo do
-// questionário (welcome/quiz/results acima) — troca de `view` não mexe em
-// `phase`/`answers`, então voltar para o questionário retoma de onde parou.
-type View = 'questionario' | 'perfis'
+// A aba "Perfil dos Candidatos" e a página de privacidade são telas de
+// consulta separadas do fluxo do questionário (welcome/quiz/results acima) —
+// troca de `view` não mexe em `phase`/`answers`, então voltar para o
+// questionário retoma de onde parou.
+type View = 'questionario' | 'perfis' | 'privacidade'
 
 function viewFromHash(): View {
-  return window.location.hash === '#perfis' ? 'perfis' : 'questionario'
+  if (window.location.hash === '#perfis') return 'perfis'
+  if (window.location.hash === '#privacidade') return 'privacidade'
+  return 'questionario'
 }
 
 export default function App() {
@@ -43,7 +47,7 @@ export default function App() {
   }, [])
 
   function goToView(next: View) {
-    window.location.hash = next === 'perfis' ? '#perfis' : '#questionario'
+    window.location.hash = next === 'questionario' ? '#questionario' : `#${next}`
     setView(next)
   }
 
@@ -123,6 +127,7 @@ export default function App() {
 
       <main className="flex-1 max-w-3xl mx-auto w-full px-4 py-6">
         {view === 'perfis' && <PerfisScreen candidates={candidates} />}
+        {view === 'privacidade' && <PrivacyScreen />}
         {view === 'questionario' && phase === 'welcome' && (
           <WelcomeScreen onStart={handleStart} totalQuestions={questions.length} candidates={candidates} />
         )}
@@ -139,6 +144,7 @@ export default function App() {
             results={results}
             resultsSemImportancia={resultsSemImportancia}
             importantCount={importantCount}
+            answers={answers}
             onRestart={handleRestart}
           />
         )}
@@ -149,6 +155,13 @@ export default function App() {
           Ferramenta de caráter informativo e não-partidário, baseada em análise independente de planos
           de governo públicos. Não substitui a leitura dos documentos originais.
         </p>
+        <button
+          type="button"
+          onClick={() => goToView('privacidade')}
+          className="text-xs text-primary-700 hover:text-primary-900 underline underline-offset-2 mt-2"
+        >
+          Privacidade
+        </button>
       </footer>
     </div>
   )

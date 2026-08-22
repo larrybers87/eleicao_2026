@@ -46,6 +46,51 @@ npm run dev
 
 Acesse `http://localhost:5173`.
 
+## Coleta anônima opt-in (opcional)
+
+Na tela de resultado existe um card separado — checkbox desmarcado por padrão, envio só ao
+clicar em "Enviar" — para quem quiser contribuir anonimamente com estatísticas futuras. Sem essa
+ação explícita, o app continua 100% client-side (nada é enviado). Ver
+`historico/prompts/prompt_coleta_dados_optin_claude_code.md` para o requisito original e
+`src/components/PrivacyScreen.tsx` (rota `#privacidade`) para o texto de privacidade completo.
+
+Peças envolvidas:
+
+```
+src/lib/optIn.ts              Monta o payload e faz o único fetch do app (POST /api/submit-response)
+src/components/OptInSurvey.tsx Card de opt-in na tela de resultado
+api/submit-response.ts        Vercel Function: valida (zod) e grava no Supabase
+supabase/schema.sql           Migration da tabela `respostas_anonimas` + views de estatística
+```
+
+### Setup necessário (fora do código) para essa feature funcionar em produção
+
+1. **Criar um projeto no Supabase** (free tier): https://supabase.com/dashboard → New project.
+2. **Rodar a migration**: abra SQL Editor no painel do projeto, cole o conteúdo de
+   `supabase/schema.sql` e execute. Isso cria a tabela `respostas_anonimas` (RLS habilitado, sem
+   nenhuma policy — só a `service_role` key consegue gravar) e duas views de apoio para
+   estatísticas futuras.
+3. **Pegar as credenciais**: Project Settings → API → `Project URL` e `service_role` key (a
+   secreta, **não** a `anon public`).
+4. **Configurar as env vars no Vercel**: Project Settings → Environment Variables →
+   `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` (ver `.env.example`). Sem elas, o endpoint
+   responde 500 e o card de opt-in mostra erro ao tentar enviar — o resto do site continua
+   funcionando normalmente.
+5. **Redeploy** depois de configurar as env vars (o Vercel não aplica variáveis novas em um
+   deploy já existente).
+6. **(Recomendado) IP nos logs de acesso do próprio Vercel**: o endpoint nunca grava, loga nem
+   repassa o IP a lugar nenhum — ele só é usado em memória, de forma efêmera, para um rate limit
+   básico (5 req/min por IP). O único IP que pode continuar aparecendo é no log de acesso
+   HTTP interno da própria infraestrutura do Vercel (fora do controle do código da aplicação);
+   se isso for uma exigência dura, vale checar as opções de retenção/redação de log da conta
+   Vercel usada.
+7. **Testar localmente** (opcional): `npm i -g vercel`, copie `.env.example` para `.env` e
+   preencha, depois rode `vercel dev` (o `npm run dev` do Vite sozinho não executa a pasta
+   `api/`).
+
+Nenhum painel/dashboard de estatísticas foi implementado ainda — só a coleta e as duas views SQL
+(`v_estatisticas_respostas`, `v_estatisticas_resultado`) já pensadas para consulta manual.
+
 ## Deploy gratuito
 
 ### Vercel (recomendado)
