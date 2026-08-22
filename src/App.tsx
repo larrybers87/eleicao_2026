@@ -156,7 +156,7 @@ export default function App() {
           Larry Bertoncello, baseada em análise independente de planos de governo públicos. Não
           substitui a leitura dos documentos originais.
         </p>
-        <div className="flex items-center justify-center gap-2 mt-2 text-xs">
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mt-2 text-xs">
           <button
             type="button"
             onClick={() => goToView('privacidade')}
@@ -164,6 +164,13 @@ export default function App() {
           >
             Privacidade
           </button>
+          <span className="text-slate-300" aria-hidden="true">·</span>
+          <a
+            href="mailto:larrybers@gmail.com"
+            className="text-primary-700 hover:text-primary-900 underline underline-offset-2"
+          >
+            Dúvidas, sugestões ou erros? Entre em contato
+          </a>
           <span className="text-slate-300" aria-hidden="true">·</span>
           <a
             href="https://github.com/larrybers87/eleicao_2026"
