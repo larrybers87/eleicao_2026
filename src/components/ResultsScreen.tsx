@@ -103,6 +103,29 @@ export default function ResultsScreen({ results, resultsSemImportancia, importan
         </p>
       </div>
 
+      {/* Aviso antecipado do opt-in — o card em si fica lá embaixo, depois de
+          seções longas (radar, propostas), e corre risco de nunca ser visto
+          por quem não rola até o final. Este aviso some se o usuário não
+          respondeu nada (mesma condição de noAnswers, já que o card real
+          também não aparece nesse caso). */}
+      {!noAnswers && (
+        <div className="bg-primary-50 border border-primary-200 rounded-xl p-4 text-sm text-primary-900 flex items-center justify-between gap-3 flex-wrap">
+          <span>
+            📊 Ao final desta página você pode contribuir, de forma <strong>anônima e opcional</strong>,
+            com uma pesquisa sobre o perfil dos participantes.
+          </span>
+          <button
+            type="button"
+            onClick={() =>
+              document.getElementById('opt-in-pesquisa')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }
+            className="shrink-0 text-primary-700 hover:text-primary-900 font-semibold underline underline-offset-2 whitespace-nowrap"
+          >
+            Ir para o convite ↓
+          </button>
+        </div>
+      )}
+
       {noAnswers && (
         <div className="bg-accent-50 border border-accent-300 rounded-xl p-4 text-primary-900 text-sm">
           Você não respondeu nenhuma pergunta. Os resultados abaixo não refletem suas posições.
@@ -438,8 +461,13 @@ export default function ResultsScreen({ results, resultsSemImportancia, importan
       </section>
 
       {/* Opt-in de coleta anônima — separado do resultado, checkbox desmarcado
-          por padrão, sem envio automático (ver PrivacyScreen para o texto completo). */}
-      {!noAnswers && <OptInSurvey answers={answers} results={results} />}
+          por padrão, sem envio automático (ver PrivacyScreen para o texto completo).
+          id usado pelo aviso lá em cima pra rolar até aqui. */}
+      {!noAnswers && (
+        <div id="opt-in-pesquisa" className="scroll-mt-4">
+          <OptInSurvey answers={answers} results={results} />
+        </div>
+      )}
 
       {/* Restart */}
       <div className="flex justify-center pt-4 pb-8">
