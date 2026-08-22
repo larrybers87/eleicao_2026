@@ -36,6 +36,7 @@ export default function App() {
   const [view, setView] = useState<View>(viewFromHash)
   const [phase, setPhase] = useState<Phase>('welcome')
   const [answers, setAnswers] = useState<Record<string, Answer>>({})
+  const [emailCopiado, setEmailCopiado] = useState(false)
 
   // Sincroniza com o hash da URL (permite compartilhar link direto pra
   // #perfis e usar o botão voltar/avançar do navegador entre as duas telas).
@@ -79,6 +80,20 @@ export default function App() {
   function handleRestart() {
     setAnswers({})
     setPhase('welcome')
+  }
+
+  async function handleCopyEmail() {
+    const email = 'larrybers@gmail.com'
+    try {
+      await navigator.clipboard.writeText(email)
+    } catch {
+      // Clipboard API pode falhar (ex: navegador sem suporte ou sem
+      // permissão) — nesse caso o usuário ainda pode selecionar o texto
+      // manualmente, então só ignoramos o erro silenciosamente.
+      return
+    }
+    setEmailCopiado(true)
+    setTimeout(() => setEmailCopiado(false), 2000)
   }
 
   const results =
@@ -170,12 +185,17 @@ export default function App() {
             Privacidade
           </button>
           <span className="text-slate-300" aria-hidden="true">·</span>
-          <a
-            href="mailto:larrybers@gmail.com"
-            className="text-primary-700 hover:text-primary-900 underline underline-offset-2"
-          >
-            Dúvidas, sugestões ou erros? Entre em contato
-          </a>
+          <span>
+            Dúvidas, sugestões ou erros? Entre em contato:{' '}
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="text-primary-700 hover:text-primary-900 underline underline-offset-2"
+              title="Clique para copiar o email"
+            >
+              {emailCopiado ? 'Email copiado!' : 'larrybers@gmail.com'}
+            </button>
+          </span>
           <span className="text-slate-300" aria-hidden="true">·</span>
           <a
             href="https://github.com/larrybers87/eleicao_2026"
