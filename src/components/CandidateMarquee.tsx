@@ -23,6 +23,16 @@ interface Props {
  *   lista completa de candidatos já está acessível no questionário e na aba
  *   "Perfil dos Candidatos".
  */
+/**
+ * Reduz o nome do partido a uma palavra curta pra caber no card do marquee
+ * (ex.: "PT e coligação" -> "PT"). "Partido" sozinho não identifica nada
+ * (caso de "Partido Missão"), então nesse caso usa a palavra seguinte.
+ */
+function siglaPartido(partido: string) {
+  const [primeira, segunda] = partido.split(' ')
+  return primeira === 'Partido' && segunda ? segunda : primeira
+}
+
 export default function CandidateMarquee({ candidates }: Props) {
   if (candidates.length === 0) return null
 
@@ -44,7 +54,7 @@ export default function CandidateMarquee({ candidates }: Props) {
               <span className="text-[11px] font-semibold text-slate-600 text-center leading-tight truncate w-full">
                 {nome.split(' ')[0]}
               </span>
-              <span className="text-[10px] text-muted">{c.partido.split(' ')[0]}</span>
+              <span className="text-[10px] text-muted">{siglaPartido(c.partido)}</span>
             </div>
           )
         })}
